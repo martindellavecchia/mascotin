@@ -20,15 +20,16 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { email } = body;
 
-    if (!email || typeof email !== 'string') {
+    if (typeof email !== 'string' || !email.trim()) {
       return NextResponse.json(
         { success: false, error: 'Email requerido' },
         { status: 400 }
       );
     }
 
+    const normalizedEmail = email.trim().toLowerCase();
     const emailLimit = await rateLimit(
-      `forgot-password-email:${hashToken(email.trim().toLowerCase())}`,
+      `forgot-password-email:${hashToken(normalizedEmail)}`,
       RATE_LIMITS.passwordResetEmail
     );
     if (!emailLimit.allowed) {
@@ -38,9 +39,15 @@ export async function POST(request: Request) {
       );
     }
 
-    // Always return success to prevent email enumeration
-    const user = await db.user.findUnique({
-      where: { email },
+    if (process.env.NODE_ENV === 'production' && !process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        { success: false, error: 'La recuperación por correo no está disponible en este momento. Intentá más tarde.' },
+        { status: 503 }
+      );
+    }
+
+    const user = await db.user.findFirst({
+      where: { email: { equals: normalizedEmail, mode: 'insensitive' } },
       select: { id: true, name: true, email: true },
     });
 
@@ -48,7 +55,7 @@ export async function POST(request: Request) {
       // Delete any existing reset tokens for this user
       await db.verificationToken.deleteMany({
         where: {
-          identifier: `reset:${email}`,
+          identifier: `reset:${user.email}`,
         },
       });
 
@@ -57,7 +64,7 @@ export async function POST(request: Request) {
       const token = crypto.randomBytes(32).toString('hex');
       await db.verificationToken.create({
         data: {
-          identifier: `reset:${email}`,
+          identifier: `reset:${user.email}`,
           token: hashToken(token),
           expires: new Date(Date.now() + 3600000), // 1 hour
         },
@@ -66,7 +73,7 @@ export async function POST(request: Request) {
       // Send email
       const emailData = buildPasswordResetEmail(user.name || 'Usuario', token);
       await sendEmail({
-        to: email,
+        to: user.email,
         subject: emailData.subject,
         html: emailData.html,
       });

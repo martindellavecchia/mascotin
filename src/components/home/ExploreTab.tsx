@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CloudOff, PawPrint, ShieldCheck, SlidersHorizontal } from 'lucide-react';
+import ShareHuella from '@/components/brand/ShareHuella';
 import PetCard from '@/components/PetCard';
 import { Button } from '@/components/ui/button';
 import { LoadingSpinner } from '@/components/ui/loading';
@@ -154,11 +155,12 @@ export default function ExploreTab({
         <div className="flex min-h-[min(420px,calc(100dvh-14rem))] items-center justify-center rounded-lg border border-border bg-surface p-8 text-center">
           <div className="max-w-sm">
             <PawPrint className="mx-auto size-10 text-primary/35" aria-hidden="true" />
-            <h2 className="mt-3 text-lg font-semibold text-foreground">Ya conociste a todos por aquí</h2>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">Actualizá la búsqueda para descubrir nuevas mascotas cerca tuyo.</p>
-            <Button onClick={onReload} variant="outline" className="mt-5">
-              Buscar de nuevo
-            </Button>
+            <h2 className="mt-3 text-lg font-semibold text-foreground">Por ahora no hay nuevas mascotas</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">Podés invitar a tus amigos a sumarse con sus mascotas o volver a buscar más tarde.</p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              <ShareHuella />
+              <Button onClick={onReload} variant="outline">Buscar de nuevo</Button>
+            </div>
           </div>
         </div>
       ) : (
@@ -184,10 +186,12 @@ export default function ExploreTab({
         </>
       )}
 
-      <p className="mt-5 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
-        <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
-        Coordiná el primer encuentro en un espacio público y compartí el plan con alguien de confianza.
-      </p>
+      {canSwipe && (
+        <p className="mt-5 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
+          <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
+          Coordiná el primer encuentro en un espacio público y compartí el plan con alguien de confianza.
+        </p>
+      )}
     </section>
   );
 }

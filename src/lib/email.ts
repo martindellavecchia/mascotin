@@ -1,3 +1,5 @@
+import { SITE_URL } from '@/lib/site-url';
+
 interface EmailOptions {
   to: string;
   subject: string;
@@ -49,21 +51,21 @@ export async function sendEmail({ to, subject, html }: EmailOptions): Promise<bo
   return true;
 }
 
-export function getBaseUrl(): string {
-  return process.env.NEXTAUTH_URL || 'http://localhost:3000';
+function escapeEmailText(value: string) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
 export function buildVerificationEmail(name: string, token: string): EmailOptions & { to: string } {
-  const url = `${getBaseUrl()}/verify-email?token=${token}`;
+  const url = `${SITE_URL}/verify-email?token=${encodeURIComponent(token)}`;
   return {
     to: '',
     subject: 'Verificá tu correo - Huella',
     html: `
       <div style="font-family: sans-serif; max-width: 500px; margin: 0 auto;">
-        <h2>¡Hola ${name}!</h2>
-        <p>Gracias por registrarte en Huella. Para completar tu registro, verificá tu correo haciendo clic en el siguiente enlace:</p>
-        <a href="${url}" style="display: inline-block; padding: 12px 24px; background-color: #0d9488; color: white; text-decoration: none; border-radius: 8px; margin: 16px 0;">
-          Verificar Email
+        <h2>¡Hola ${escapeEmailText(name)}!</h2>
+        <p>Gracias por sumarte a Huella. Confirmá que este correo es tuyo.</p>
+        <a href="${url}" style="display: inline-block; padding: 12px 24px; background-color: #4b244a; color: white; text-decoration: none; border-radius: 8px; margin: 16px 0;">
+          Verificar correo
         </a>
         <p style="color: #666; font-size: 14px;">Si no creaste esta cuenta, podés ignorar este mensaje.</p>
         <p style="color: #666; font-size: 12px;">Este enlace expira en 24 horas.</p>
@@ -73,16 +75,16 @@ export function buildVerificationEmail(name: string, token: string): EmailOption
 }
 
 export function buildPasswordResetEmail(name: string, token: string): EmailOptions & { to: string } {
-  const url = `${getBaseUrl()}/reset-password?token=${token}`;
+  const url = `${SITE_URL}/reset-password?token=${encodeURIComponent(token)}`;
   return {
     to: '',
     subject: 'Restablecer contraseña - Huella',
     html: `
       <div style="font-family: sans-serif; max-width: 500px; margin: 0 auto;">
-        <h2>¡Hola ${name}!</h2>
-        <p>Recibimos una solicitud para restablecer tu contraseña. Hacé clic en el siguiente enlace para crear una nueva:</p>
-        <a href="${url}" style="display: inline-block; padding: 12px 24px; background-color: #0d9488; color: white; text-decoration: none; border-radius: 8px; margin: 16px 0;">
-          Restablecer Contraseña
+        <h2>¡Hola ${escapeEmailText(name)}!</h2>
+        <p>Recibimos una solicitud para restablecer tu contraseña de Huella. Usá este enlace para crear una nueva.</p>
+        <a href="${url}" style="display: inline-block; padding: 12px 24px; background-color: #4b244a; color: white; text-decoration: none; border-radius: 8px; margin: 16px 0;">
+          Restablecer contraseña
         </a>
         <p style="color: #666; font-size: 14px;">Si no solicitaste este cambio, podés ignorar este mensaje.</p>
         <p style="color: #666; font-size: 12px;">Este enlace expira en 1 hora.</p>

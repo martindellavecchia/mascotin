@@ -6,7 +6,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme="light"
-      className="toaster group"
+      className="toaster group [--toast-bottom:calc(5rem+env(safe-area-inset-bottom))] lg:[--toast-bottom:2rem]"
+      offset={{ bottom: "var(--toast-bottom)" }}
+      mobileOffset={{ bottom: "var(--toast-bottom)" }}
       style={
         {
           "--normal-bg": "var(--color-surface)",

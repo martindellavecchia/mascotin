@@ -6,16 +6,17 @@ import { LoaderCircle, Mail, MailCheck } from 'lucide-react';
 import BrandLink from '@/components/brand/BrandLink';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { toast } from 'sonner';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError('');
 
     try {
       const res = await fetch('/api/auth/forgot-password', {
@@ -28,19 +29,18 @@ export default function ForgotPasswordPage() {
 
       if (data.success) {
         setSent(true);
-        toast.success('Revisá tu correo electrónico');
       } else {
-        toast.error(data.error || 'Error al procesar solicitud');
+        setError(data.error || 'No pudimos procesar tu solicitud. Intentá de nuevo.');
       }
     } catch {
-      toast.error('Error de conexión');
+      setError('No pudimos conectar con Huella. Revisá tu conexión e intentá de nuevo.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-background px-6">
+    <main className="flex min-h-svh w-full items-center justify-center bg-background px-6 py-6">
       <div className="w-full max-w-[440px]">
         <BrandLink priority className="mb-10 flex w-full justify-center" logoClassName="h-12" />
 
@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
             </div>
             <h1 className="text-2xl font-bold text-foreground">Revisá tu correo</h1>
             <p className="text-muted-foreground">
-              Si el correo <span className="font-semibold">{email}</span> está registrado, vas a recibir instrucciones para restablecer tu contraseña.
+              Si el correo <span className="break-all font-semibold">{email}</span> está registrado, vas a recibir instrucciones para restablecer tu contraseña.
             </p>
             <Link href="/login" className="mt-4 inline-flex min-h-11 items-center text-primary font-bold hover:text-primary transition-colors">
               Volver al inicio de sesión
@@ -79,7 +79,7 @@ export default function ForgotPasswordPage() {
                     autoComplete="email"
                     spellCheck={false}
                     enterKeyHint="send"
-                    placeholder="hola@huella.app"
+                    placeholder="nombre@ejemplo.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -92,6 +92,7 @@ export default function ForgotPasswordPage() {
                 </div>
               </div>
 
+              {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
               <div className="pt-2">
                 <Button
                   type="submit"
@@ -119,6 +120,6 @@ export default function ForgotPasswordPage() {
           </>
         )}
       </div>
-    </div>
+    </main>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { ChevronRight, Heart, House, PawPrint, Store } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   INTENT_OPTIONS,
@@ -9,6 +10,8 @@ import {
   isProductIntent,
   type ProductIntent,
 } from '@/lib/product-intent';
+
+const intentIcons = { MEET: PawPrint, ADOPT: Heart, HELP: House, SERVICES: Store };
 
 export default function IntentEntry({ navigate = true }: { navigate?: boolean }) {
   const router = useRouter();
@@ -55,15 +58,15 @@ export default function IntentEntry({ navigate = true }: { navigate?: boolean })
   return (
     <section
       aria-label="Tu intención en Huella"
-      className="space-y-3 rounded-lg border border-border bg-surface p-4 sm:p-5"
+      className="space-y-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <h2 className="text-base font-semibold text-foreground">
-          {intent ? 'Tu camino en Huella' : '¿Qué te gustaría hacer?'}
+        <h2 className="text-lg font-semibold text-foreground">
+          {intent ? 'Tu acceso rápido' : '¿Qué te gustaría hacer?'}
         </h2>
         {intent && (
           <Button variant="ghost" size="sm" className="-mr-2 text-primary" onClick={() => setEditing(!editing)} disabled={busy}>
-            {editing ? 'Cerrar opciones' : 'Cambiar intención'}
+            {editing ? 'Cerrar opciones' : 'Cambiar opción'}
           </Button>
         )}
       </div>
@@ -73,20 +76,27 @@ export default function IntentEntry({ navigate = true }: { navigate?: boolean })
         </p>
       )}
       <div className="grid gap-2 sm:grid-cols-2">
-        {(intent && !editing ? [intent] : [...PRODUCT_INTENTS]).map((value) => (
-          <Button
-            key={value}
-            variant="outline"
-            disabled={busy}
-            onClick={() => void choose(value)}
-            className="h-auto min-h-0 flex-col items-start gap-0.5 whitespace-normal px-4 py-3 text-left"
-          >
-            <span className="font-semibold text-foreground">{INTENT_OPTIONS[value].title}</span>
-            <span className="text-sm font-normal text-muted-foreground">
-              {INTENT_OPTIONS[value].description}
-            </span>
-          </Button>
-        ))}
+        {(intent && !editing ? [intent] : [...PRODUCT_INTENTS]).map((value) => {
+          const Icon = intentIcons[value];
+          return (
+            <Button
+              key={value}
+              variant="outline"
+              disabled={busy}
+              onClick={() => void choose(value)}
+              className="h-auto gap-3 whitespace-normal border-border py-3 text-left has-[>svg]:px-4"
+            >
+              <Icon className="size-5" aria-hidden="true" />
+              <span className="flex-1">
+                <span className="block font-semibold text-foreground">{INTENT_OPTIONS[value].title}</span>
+                <span className="mt-0.5 block font-normal text-muted-foreground">
+                  {INTENT_OPTIONS[value].description}
+                </span>
+              </span>
+              <ChevronRight className="size-4" aria-hidden="true" />
+            </Button>
+          );
+        })}
       </div>
     </section>
   );

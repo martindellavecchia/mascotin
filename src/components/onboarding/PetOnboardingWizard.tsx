@@ -174,14 +174,14 @@ export default function PetOnboardingWizard({ onSuccess, onCancel }: PetOnboardi
                       clearError('petType');
                     }}
                     className={cn(
-                      'flex min-h-20 flex-col items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-24 sm:py-4',
+                      'flex min-h-14 items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-24 sm:flex-col sm:py-4',
                       selected
                         ? 'border-primary bg-primary-soft text-primary'
                         : 'border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground',
                       errors.petType && !selected && 'border-destructive/40',
                     )}
                   >
-                    <PetTypeIcon petType={type.id} className="size-8" />
+                    <PetTypeIcon petType={type.id} className="size-6 sm:size-8" />
                     {type.label}
                   </button>
                 );
@@ -190,7 +190,7 @@ export default function PetOnboardingWizard({ onSuccess, onCancel }: PetOnboardi
             {errors.petType && <p id="pet-type-error" className="text-sm text-destructive">{errors.petType}</p>}
           </fieldset>
 
-          <div className="flex items-center justify-between gap-3 border-t border-border pt-5 sm:pt-6">
+          <div className="flex flex-col-reverse justify-between gap-3 border-t border-border pt-5 min-[380px]:flex-row min-[380px]:items-center sm:pt-6">
             <Button type="button" variant="ghost" onClick={onCancel} disabled={loading}>
               Ahora no
             </Button>

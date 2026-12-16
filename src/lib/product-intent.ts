@@ -6,22 +6,22 @@ export const INTENT_OPTIONS: Record<
 > = {
   MEET: {
     title: 'Conocer mascotas',
-    description: 'Encontrá compañía compatible para tu mascota.',
+    description: 'Buscá compañía para pasear.',
     href: '/inicio?tab=explore',
   },
   ADOPT: {
     title: 'Quiero adoptar',
-    description: 'Conocé mascotas que buscan un hogar definitivo.',
+    description: 'Conocé mascotas en adopción.',
     href: '/adoptions',
   },
   HELP: {
-    title: 'Ofrecer tránsito o ayudar',
-    description: 'Ofrecé tu hogar o participá como voluntario.',
+    title: 'Hogares de tránsito',
+    description: 'Ofrecé tu casa o ayudá en un rescate.',
     href: '/hogares-de-transito',
   },
   SERVICES: {
     title: 'Buscar servicios',
-    description: 'Encontrá servicios para el cuidado de tu mascota.',
+    description: 'Explorá el directorio del barrio.',
     href: '/shop',
   },
 };

@@ -24,7 +24,7 @@ function VerifyEmailContent() {
 
     const verify = async () => {
       try {
-        const res = await fetch(`/api/auth/verify-email?token=${token}`);
+        const res = await fetch(`/api/auth/verify-email?token=${encodeURIComponent(token)}`);
         const data = await res.json();
 
         if (data.success) {
@@ -63,7 +63,7 @@ function VerifyEmailContent() {
           <h1 className="text-2xl font-bold text-foreground">Correo verificado</h1>
           <p className="text-slate-600">{message}</p>
           <Button asChild className="mt-4">
-            <Link href="/login">Iniciar sesión<ArrowRight className="ml-2 size-5" aria-hidden="true" /></Link>
+            <Link href="/inicio">Continuar en Huella<ArrowRight className="ml-2 size-5" aria-hidden="true" /></Link>
           </Button>
         </>
       )}
@@ -89,7 +89,7 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-background px-6">
+    <main className="flex min-h-svh w-full items-center justify-center bg-background px-6 py-6">
       <div className="w-full max-w-[440px]">
         <BrandLink priority className="mb-10 flex w-full justify-center" logoClassName="h-12" />
 
@@ -97,6 +97,6 @@ export default function VerifyEmailPage() {
           <VerifyEmailContent />
         </Suspense>
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,103 +1,151 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, HeartHandshake, Store, Users } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, Heart, House, PawPrint, Plus } from 'lucide-react';
+import ShareHuella from '@/components/brand/ShareHuella';
 import { Button } from '@/components/ui/button';
+import { INTENT_OPTIONS } from '@/lib/product-intent';
 
 export const dynamic = 'force-static';
 
+const activities = [
+  {
+    icon: PawPrint,
+    title: 'Paseos y encuentros',
+    text: 'Presentá a tu mascota y encontrá compañía para el próximo paseo.',
+    href: INTENT_OPTIONS.MEET.href,
+  },
+  {
+    icon: Heart,
+    title: 'Adopciones',
+    text: 'Conocé perros y gatos que buscan una familia y postulate para adoptar.',
+    href: INTENT_OPTIONS.ADOPT.href,
+  },
+  {
+    icon: House,
+    title: 'Hogares de tránsito',
+    text: 'Ofrecé un lugar por unos días o sumate como voluntario en un rescate.',
+    href: INTENT_OPTIONS.HELP.href,
+  },
+];
+
+const questions = [
+  {
+    question: '¿Puedo sumarme si no tengo mascota?',
+    answer: 'Sí. Podés participar en la comunidad, postularte para adoptar u ofrecer un hogar de tránsito sin crear un perfil de mascota.',
+  },
+  {
+    question: '¿Qué necesito para crear un perfil?',
+    answer: 'Para abrir tu cuenta necesitás tu nombre, un correo y una contraseña. Para presentar a tu mascota alcanza con su nombre y qué animal es. Podés sumar fotos y contar su historia después.',
+  },
+  {
+    question: '¿Cómo organizo un paseo?',
+    answer: 'En Descubrir, elegí las mascotas que te gustaría conocer. Si el interés es mutuo, se abre un chat para coordinar el encuentro.',
+  },
+  {
+    question: '¿Para qué sirve el pasaporte de mi mascota?',
+    answer: 'Te permite llevar un registro de su salud y generar un código QR para emergencias. Vos elegís si quien lo escanea puede ver tu teléfono y los datos de la veterinaria.',
+  },
+];
+
 export default function GuestHomePage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14 lg:px-8 lg:py-20">
-        <div className="max-w-2xl">
-          <p className="mb-4 text-sm font-semibold text-primary">
-            Comunidad para personas y mascotas
-          </p>
-          <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-            Conocé mascotas, coordiná ayuda y encontrá servicios confiables.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Huella reúne encuentros, comunidad, hogares de tránsito y comercios de cercanía en una experiencia simple y segura.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" className="px-7 text-base">
-              <Link href="/register">
-                Crear mi cuenta
-                <ArrowRight className="size-5" aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="px-7 text-base">
-              <Link href="/login">Ya tengo cuenta</Link>
-            </Button>
+    <>
+      <main className="text-foreground">
+        <section className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-9 sm:px-8 sm:py-12 lg:grid-cols-2 lg:gap-12 lg:py-16">
+          <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
+            <h1 className="text-[clamp(2.875rem,12vw,4.75rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-primary lg:text-[clamp(4rem,6.1vw,5.5rem)]">
+              El barrio de <br />
+              <span className="relative inline-block">
+                tu mascota.
+                <svg aria-hidden="true" viewBox="0 0 360 22" className="absolute -bottom-[0.23em] left-0 w-full fill-accent">
+                  <path d="M3 15C79 0 236 -7 354 12Q365 15 354 20C236 11 126 9 7 22Q-3 22 3 15Z" />
+                </svg>
+              </span>
+            </h1>
+            <p className="mx-auto mt-8 max-w-md text-pretty text-base leading-relaxed text-muted-foreground sm:mt-10 sm:text-xl sm:leading-relaxed lg:mx-0 lg:max-w-lg">
+              Conocé mascotas de tu zona, organizá paseos con tus vecinos y ayudá a que más animales encuentren un hogar.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:mt-8 lg:justify-start">
+              <Button asChild size="lg" className="min-h-13 rounded-full text-base has-[>svg]:px-6">
+                <Link href="/register">
+                  Crear cuenta gratis
+                  <ArrowRight className="size-5" aria-hidden="true" />
+                </Link>
+              </Button>
+              <ShareHuella />
+            </div>
           </div>
-          <p className="mt-5 text-sm text-muted-foreground">
-            Gratis para la comunidad. Tus datos personales permanecen privados.{' '}
-            <Link href="/shop" className="font-semibold text-primary underline-offset-4 hover:underline">
-              Ver servicios sin registrarte
-            </Link>
-          </p>
-        </div>
 
-        <div className="relative min-h-[24rem] overflow-hidden rounded-xl border border-border bg-surface sm:min-h-[32rem]">
-          <Image
-            src="/images/hero-dogs.webp"
-            alt="Dos perros jugando al aire libre"
-            fill
-            sizes="(min-width: 1024px) 48vw, calc(100vw - 32px)"
-            className="object-cover object-center"
-            priority
-          />
-        </div>
-      </section>
+          <div className="relative mx-auto aspect-[1.55] w-full max-w-2xl lg:aspect-[1.23]">
+            <Image
+              src="/images/community-dog.webp"
+              alt="Un gato y un perro descansan juntos en el pasto"
+              fill
+              sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, (min-width: 736px) 672px, calc(100vw - 40px)"
+              className="rounded-[2rem_5rem_2rem_5rem] object-cover sm:rounded-[3rem_8rem_3rem_8rem]"
+              priority
+            />
+            <svg aria-hidden="true" viewBox="0 0 84 68" className="absolute -right-1 -top-2 w-[15%] rotate-6 fill-none stroke-primary sm:-top-4">
+              <path d="M8 33 12 5m17 37L52 13m-5 46 31-9" strokeLinecap="round" strokeWidth="8" />
+            </svg>
+            <div className="absolute -bottom-1 left-[3%] grid size-16 -rotate-12 place-items-center rounded-full bg-accent text-primary sm:size-24">
+              <PawPrint className="size-[56%] fill-current" aria-hidden="true" />
+            </div>
+          </div>
+        </section>
 
-      <section className="border-y border-border bg-surface">
-        <div className="mx-auto grid max-w-7xl divide-y divide-border px-4 sm:px-6 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-8">
-          {[
-            { icon: Users, title: 'Encuentros y comunidad', copy: 'Perfiles, publicaciones, grupos y eventos de tu zona.' },
-            { icon: HeartHandshake, title: 'Ayuda coordinada', copy: 'Hogares de tránsito, adopciones y seguimiento privado.' },
-            { icon: Store, title: 'Servicios de confianza', copy: 'Comercios, profesionales y reputación verificada.' },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="flex gap-4 py-7 md:px-7 md:first:pl-0 md:last:pr-0">
-                <Icon className="mt-0.5 size-6 shrink-0 text-primary" aria-hidden="true" />
-                <div>
-                  <h2 className="font-semibold text-foreground">{item.title}</h2>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.copy}</p>
+        <section aria-label="Qué podés hacer en Huella" className="bg-primary text-primary-foreground">
+          <div className="mx-auto grid max-w-7xl divide-y divide-primary-foreground/20 px-5 sm:px-8 md:grid-cols-3 md:divide-x md:divide-y-0 md:py-9">
+            {activities.map(({ icon: Icon, title, text, href }) => (
+              <Link
+                key={title}
+                href={'/register?callbackUrl=' + encodeURIComponent(href)}
+                prefetch={false}
+                className="group flex gap-4 py-6 outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent md:flex-col md:px-6 md:py-1 md:first:pl-0 md:last:pr-0 lg:px-10"
+              >
+                <Icon className="mt-1 size-7 shrink-0 text-accent md:mt-0 md:size-8" aria-hidden="true" />
+                <div className="flex-1">
+                  <h2 className="flex items-center justify-between gap-2 text-lg font-bold tracking-tight lg:text-xl">
+                    {title}
+                    <ArrowUpRight className="size-5 shrink-0 text-accent motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" />
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-primary-foreground/85 lg:text-base">{text}</p>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 md:grid-cols-2 md:items-center lg:px-8">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border">
-          <Image
-            src="/images/community-dog.webp"
-            alt="Persona compartiendo tiempo con su perro en casa"
-            fill
-            sizes="(min-width: 768px) 50vw, calc(100vw - 32px)"
-            className="object-cover"
-          />
-        </div>
-        <div className="max-w-xl">
-          <h2 className="text-3xl font-bold tracking-[-0.035em] sm:text-4xl">Reseñas de turnos reales y datos que siguen siendo tuyos.</h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Las calificaciones de cada comercio salen de turnos completados. Las ubicaciones exactas de los rescates no se publican y vos elegís qué muestra el pasaporte de emergencia de tu mascota.
-          </p>
-          <Button asChild variant="link" className="mt-5 h-auto p-0 text-base">
-            <Link href="/shop">Explorar servicios <ArrowRight className="size-4" aria-hidden="true" /></Link>
-          </Button>
-        </div>
-      </section>
-
-      <footer className="border-t border-border bg-surface py-7">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <section className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 md:grid-cols-2 md:gap-12 lg:gap-20 lg:py-20">
+          <div className="relative order-last aspect-[16/10] overflow-hidden rounded-[2rem] md:order-first md:aspect-[4/3]">
+            <Image
+              src="/images/hero-dogs.webp"
+              alt="Dos perros corriendo al aire libre"
+              fill
+              sizes="(min-width: 1280px) 568px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <h2 className="mb-5 text-3xl font-bold tracking-[-0.035em] text-primary sm:text-4xl">Antes de sumarte</h2>
+            {questions.map(({ question, answer }) => (
+              <details key={question} className="group border-b border-border">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold hover:text-primary [&::-webkit-details-marker]:hidden">
+                  {question}
+                  <Plus className="size-5 shrink-0 text-primary group-open:rotate-45 motion-safe:transition-transform" aria-hidden="true" />
+                </summary>
+                <p className="pb-5 pr-6 leading-relaxed text-muted-foreground">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-5 py-5 text-sm text-muted-foreground sm:px-8">
           <p>© {new Date().getFullYear()} Huella</p>
-          <p>Hecho para comunidades que cuidan.</p>
+          <Link href="/shop" className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline">Servicios para mascotas</Link>
         </div>
       </footer>
-    </main>
+    </>
   );
 }

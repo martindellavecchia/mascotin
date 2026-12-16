@@ -1,9 +1,9 @@
-import { Bird, Fish, PawPrint, Rabbit, type LucideIcon } from 'lucide-react';
+import { Bird, Cat, Dog, Fish, PawPrint, Rabbit, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const PET_TYPE_ICONS: Record<string, LucideIcon> = {
-  dog: PawPrint,
-  cat: PawPrint,
+  dog: Dog,
+  cat: Cat,
   bird: Bird,
   fish: Fish,
   rabbit: Rabbit,

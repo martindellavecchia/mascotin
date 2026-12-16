@@ -30,14 +30,12 @@ function CreatePetContent() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <main className="mx-auto flex w-full max-w-4xl flex-1 justify-center px-4 py-6 sm:px-6 sm:py-10">
-        <PetOnboardingWizard
-          onSuccess={(pet) => router.push(returnTo ? sanitizeCallbackUrl(returnTo) : `/inicio?tab=explore&petId=${pet.id}`)}
-          onCancel={() => router.back()}
-        />
-      </main>
-    </div>
+    <main className="mx-auto flex min-h-[calc(100svh-8.25rem-env(safe-area-inset-bottom))] w-full max-w-4xl justify-center px-4 py-6 sm:px-6 sm:py-10 lg:min-h-svh">
+      <PetOnboardingWizard
+        onSuccess={(pet) => router.push(returnTo ? sanitizeCallbackUrl(returnTo) : `/inicio?tab=explore&petId=${pet.id}`)}
+        onCancel={() => router.back()}
+      />
+    </main>
   );
 }
 

@@ -49,7 +49,7 @@ it('muestra un error con reintento distinto del mazo vacío cuando falla la carg
   );
 
   expect(screen.getByRole('alert')).toHaveTextContent('No pudimos cargar mascotas');
-  expect(screen.queryByText('Ya conociste a todos por aquí')).not.toBeInTheDocument();
+  expect(screen.queryByText('Por ahora no hay nuevas mascotas')).not.toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
   expect(onReload).toHaveBeenCalledTimes(1);
 });

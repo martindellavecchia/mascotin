@@ -13,14 +13,17 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const shareTitle = "Huella | El barrio de tu mascota";
+const description = "Conocé mascotas de tu zona, organizá paseos y participá en adopciones y hogares de tránsito.";
+const shareImage = "/images/community-dog.jpg";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Huella | Comunidad, cuidado y encuentros para mascotas",
+    default: shareTitle,
     template: "%s | Huella",
   },
-  description:
-    "Una red cercana para conocer mascotas, coordinar ayuda, participar en comunidad y encontrar servicios confiables.",
+  description,
   keywords: ["Huella", "mascotas", "hogares de tránsito", "adopción", "servicios", "comunidad"],
   authors: [{ name: "Huella" }],
   manifest: "/manifest.webmanifest",
@@ -38,19 +41,19 @@ export const metadata: Metadata = {
     apple: [{ url: "/icons/apple-touch-icon.png?v=huella-1", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "Huella",
-    description: "Comunidad, cuidado y encuentros para mascotas",
+    title: shareTitle,
+    description,
     url: "/",
     siteName: "Huella",
     locale: "es_AR",
     type: "website",
-    images: [{ url: "/images/hero-dogs.webp", alt: "Dos perros jugando al aire libre" }],
+    images: [{ url: shareImage, width: 1200, height: 900, type: "image/jpeg", alt: "Un gato y un perro descansan juntos en el pasto" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Huella",
-    description: "Comunidad, cuidado y encuentros para mascotas",
-    images: ["/images/hero-dogs.webp"],
+    title: shareTitle,
+    description,
+    images: [shareImage],
   },
 };
 

@@ -262,15 +262,15 @@ describe('HomeClientShell', () => {
   it('updates the no-pet screen when navigation changes and handles invalid tabs', () => {
     render(<NoPetsHome />);
     act(() => window.history.pushState(null, '', '/inicio?tab=explore'));
-    expect(screen.getByRole('heading', { name: 'Creá una mascota para empezar a descubrir' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Presentá a tu mascota para empezar' })).toBeVisible();
     act(() => window.history.pushState(null, '', '/inicio?tab=invalid'));
-    expect(screen.getByRole('heading', { name: 'También podés crear el perfil de tu mascota' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: '¡Te damos la bienvenida a Huella!' })).toBeVisible();
   });
 
   it('clears a named recommendation after discovery confirms an empty list', async () => {
     renderShell({ initialSuggestions: [{ id: 'mishi', name: 'Mishi', petType: 'cat', breed: null, image: null, matchScore: 1, matchReason: '' }] });
     await userEvent.click(screen.getByRole('link', { name: /Conocé a Mishi/ }));
-    await screen.findByRole('heading', { name: 'Ya conociste a todos por aquí' });
+    await screen.findByRole('heading', { name: 'Por ahora no hay nuevas mascotas' });
     act(() => window.history.pushState(null, '', '/inicio?tab=home&petId=pet-1'));
     expect(screen.queryByText('Conocé a Mishi')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Conocé una mascota/ })).toBeVisible();

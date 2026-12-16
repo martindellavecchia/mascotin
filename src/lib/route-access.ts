@@ -3,7 +3,6 @@ const AUTH_PAGE_PREFIXES = [
   '/register',
   '/forgot-password',
   '/reset-password',
-  '/verify-email',
 ] as const;
 
 const PUBLIC_FILE_PATTERN = /\.[^/]+$/;
@@ -18,6 +17,7 @@ export function isPublicPath(pathname: string) {
   return (
     pathname === '/' ||
     pathname === '/shop' ||
+    pathname === '/verify-email' ||
     isAuthPage(pathname) ||
     PUBLIC_FILE_PATTERN.test(pathname) ||
     PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))

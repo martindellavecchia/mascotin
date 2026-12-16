@@ -104,7 +104,7 @@ try {
     assert.equal((await db.userSettings.findUniqueOrThrow({ where: { userId: viewer } })).matchDistance, 5);
     await checkPage(page, variant.name + '-preferences');
     await page.getByRole('link', { name: 'Volver a Descubrir' }).click();
-    await expect(page.getByRole('heading', { name: 'Ya conociste a todos por aquí' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Por ahora no hay nuevas mascotas' })).toBeVisible();
     assert.equal(new URL(page.url()).searchParams.get('petId'), second.id);
 
     await page.goto(base + '/profile');
@@ -261,9 +261,9 @@ try {
     const emptyPage = await emptyContext.newPage();
     await emptyPage.goto(base + '/inicio');
     await emptyPage.getByRole('link', { name: 'Descubrir', exact: true }).click();
-    await expect(emptyPage.getByRole('heading', { name: 'Creá una mascota para empezar a descubrir' })).toBeVisible();
+    await expect(emptyPage.getByRole('heading', { name: 'Presentá a tu mascota para empezar' })).toBeVisible();
     await emptyPage.goBack();
-    await expect(emptyPage.getByRole('heading', { name: 'También podés crear el perfil de tu mascota' })).toBeVisible();
+    await expect(emptyPage.getByRole('heading', { name: '¡Te damos la bienvenida a Huella!' })).toBeVisible();
     await emptyContext.close();
     await context.close();
     results.push({ viewport: variant.viewport, timezone: variant.zone, passed: true, checks: ['CTA and history', 'active pet', 'preferences persistence and refresh', 'profile focus, discard, save failure and success', 'field names and lost/found alerts', 'event and post creation and edit round trip', 'error recovery and invalid URLs', 'no-pet navigation', 'overflow and accessibility names', 'browser runtime'] });

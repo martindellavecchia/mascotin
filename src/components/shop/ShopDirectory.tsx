@@ -138,7 +138,7 @@ export default function ShopDirectory({
             className={directoryEmpty ? 'border-b-0 pb-0' : undefined}
             title="Servicios para tu mascota"
             description={directoryEmpty
-              ? 'Veterinarias, peluquerías, paseadores y comercios de cercanía con reseñas verificadas.'
+              ? 'Estamos sumando veterinarias, peluquerías, paseadores y comercios de barrio.'
               : 'Buscá por categoría, zona y experiencias verificadas de la comunidad.'}
             action={(signedIn || !directoryEmpty) && (
               <div className="flex flex-wrap gap-2">
@@ -211,8 +211,16 @@ export default function ShopDirectory({
           <EmptyState
             icon={<Store className="size-11" aria-hidden="true" />}
             title={hasFilters ? 'No encontramos negocios con esos filtros' : 'Todavía no hay negocios publicados'}
-            description={hasFilters ? 'Probá quitar los filtros para ver otras opciones.' : 'Mientras se suman servicios, podés conocer la comunidad.'}
-            action={hasFilters ? <Button onClick={() => { setSearch(''); setZone(''); setCategoryId('_all'); setMinRating('_all'); }}>Limpiar filtros</Button> : <Button asChild><Link href="/community" prefetch={false}>Explorar la comunidad</Link></Button>}
+              description={hasFilters ? 'Probá quitar los filtros para ver otras opciones.' : 'En la comunidad podés pedir recomendaciones a otros vecinos.'}
+              action={hasFilters ? (
+                <Button onClick={() => { setSearch(''); setZone(''); setCategoryId('_all'); setMinRating('_all'); }}>Limpiar filtros</Button>
+              ) : (
+                <Button asChild>
+                  <Link href={signedIn ? '/community' : '/register?callbackUrl=%2Fcommunity'} prefetch={false}>
+                    {signedIn ? 'Explorar la comunidad' : 'Sumarme a la comunidad'}
+                  </Link>
+                </Button>
+              )}
           />
         ) : (
           <div className="divide-y divide-border border-y border-border bg-surface">
@@ -248,9 +256,9 @@ export default function ShopDirectory({
           </div>
         )}
 
-        <p className="mt-6 text-sm text-muted-foreground">
+        <p className="mt-6 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
           ¿Tenés un negocio para mascotas?{' '}
-          <Link href="/provider" prefetch={false} className="font-semibold text-primary underline-offset-4 hover:underline">Administrar un negocio</Link>
+          <Link href="/provider" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline">Administrar un negocio</Link>
         </p>
       </section>
     </main>

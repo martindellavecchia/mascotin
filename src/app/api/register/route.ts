@@ -45,7 +45,7 @@ export async function POST(request: Request) {
 
     if (existingUser) {
       return NextResponse.json(
-        { success: false, error: 'El email ya está registrado' },
+        { success: false, code: 'EMAIL_TAKEN', error: 'Este correo ya está registrado. Iniciá sesión para continuar.' },
         { status: 400 }
       );
     }
@@ -61,6 +61,7 @@ export async function POST(request: Request) {
       },
     });
 
+    let verificationSent = false;
     if (hasEmailProvider) {
       try {
         const verificationToken = crypto.randomBytes(32).toString('hex');
@@ -73,7 +74,7 @@ export async function POST(request: Request) {
         });
 
         const emailData = buildVerificationEmail(name, verificationToken);
-        await sendEmail({
+        verificationSent = await sendEmail({
           to: email,
           subject: emailData.subject,
           html: emailData.html,
@@ -90,7 +91,8 @@ export async function POST(request: Request) {
         name: user.name,
         email: user.email,
       },
-      message: hasEmailProvider
+      verificationSent,
+      message: verificationSent
         ? 'Cuenta creada. Revisá tu email para verificar tu cuenta.'
         : 'Cuenta creada exitosamente.',
     });

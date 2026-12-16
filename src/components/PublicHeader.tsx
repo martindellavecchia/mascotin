@@ -29,10 +29,10 @@ export default function PublicHeader() {
   const isServicesActive = pathname === '/shop' || pathname.startsWith('/shop/');
 
   return (
-    <header className="sticky top-0 z-50 h-16 w-full border-b border-border bg-surface/95 backdrop-blur">
+    <header className="sticky top-0 z-50 h-16 w-full border-b border-border/60 bg-background/95 backdrop-blur sm:h-20">
       <div className="mx-auto flex h-full min-w-0 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex min-h-11 min-w-0 items-center" aria-label="Huella, ir al inicio">
-          <BrandLogo priority className="h-9 sm:h-10" />
+          <BrandLogo priority className="h-10 sm:h-12" />
         </Link>
         <nav className="flex items-center gap-2 sm:gap-3" aria-label="Navegación pública">
           <Button
@@ -42,10 +42,10 @@ export default function PublicHeader() {
           >
             <Link href="/shop" aria-current={isServicesActive ? 'page' : undefined}>Servicios</Link>
           </Button>
-          <Button asChild variant="ghost" className="hidden min-h-11 sm:inline-flex">
+          <Button asChild variant="ghost" className="min-h-11 rounded-full text-primary">
             <Link href="/login" prefetch={false}>Ingresar</Link>
           </Button>
-          <Button asChild className="min-h-11 shrink-0">
+          <Button asChild variant="brand" className="hidden min-h-11 shrink-0 rounded-full px-5 sm:inline-flex">
             <Link href="/register" prefetch={false}>Crear cuenta</Link>
           </Button>
           <PublicMobileMenu

@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { db } from '@/lib/db';
+import { sendEmail, buildPasswordResetEmail } from '@/lib/email';
 import { POST as forgotPassword } from '@/app/api/auth/forgot-password/route';
 import { POST as resetPassword } from '@/app/api/auth/reset-password/route';
 import { POST as sendMessage } from '@/app/api/messages/route';
@@ -163,6 +164,25 @@ describe('límites de login', () => {
 });
 
 describe('límites de cuenta', () => {
+  it('recupera la cuenta con mayúsculas y espacios usando el correo guardado', async () => {
+    const run = await db.syntheticRun.create({ data: { expiresAt: new Date(Date.now() + 60000) } });
+    const address = email('recovery');
+    try {
+      await db.user.create({ data: { email: address, name: 'Prueba', password: passwordHash, syntheticRunId: run.id } });
+      const response = await forgotPassword(jsonRequest({ email: `  ${address.toUpperCase()}  ` }));
+      expect(response.status).toBe(200);
+      expect(sendEmail).toHaveBeenCalledWith(expect.objectContaining({ to: address }));
+      const token = jest.mocked(buildPasswordResetEmail).mock.lastCall?.[1];
+      expect(token).toBeTruthy();
+      const reset = await resetPassword(jsonRequest({ token, password: 'Renovada123' }));
+      expect(reset.status).toBe(200);
+      await expect(login(address, 'Renovada123')).resolves.toMatchObject({ role: 'OWNER' });
+    } finally {
+      await db.verificationToken.deleteMany({ where: { identifier: `reset:${address}` } });
+      await db.syntheticRun.delete({ where: { id: run.id } });
+    }
+  });
+
   it('olvidé mi contraseña corta por dirección aunque cambie la IP', async () => {
     const address = email('forgot');
     const statuses: number[] = [];

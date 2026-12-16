@@ -205,8 +205,6 @@ export const RATE_LIMITS = {
   swipe: { maxRequests: 60, windowMs: 60000 },
   /** Upload: 5 per minute */
   upload: { maxRequests: 5, windowMs: 60000 },
-  /** Email check: 10 per minute */
-  emailCheck: { maxRequests: 10, windowMs: 60000 },
   /** Admin write operations: 20 per minute */
   adminWrite: { maxRequests: 20, windowMs: 60000 },
   /** Store reviews and edits: 10 per minute */

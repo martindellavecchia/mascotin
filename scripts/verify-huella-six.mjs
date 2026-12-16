@@ -225,15 +225,15 @@ try {
     await expect(page.getByRole('heading', { name: /Mora QA/ })).toBeVisible();
     await capture(variant.name + '-discover');
     await page.getByRole('button', { name: 'Ahora no', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Ya conociste a todos por aquí' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Por ahora no hay nuevas mascotas' })).toBeVisible();
     await page.goBack();
     await expect(page.getByRole('link', { name: /Conocé una mascota/ })).toBeVisible();
     await expect(page.getByText('Conocé a Mora QA')).not.toBeVisible();
     await page.goForward();
-    await expect(page.getByRole('heading', { name: 'Ya conociste a todos por aquí' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Por ahora no hay nuevas mascotas' })).toBeVisible();
     await capture(variant.name + '-empty-discover');
     await page.reload();
-    await expect(page.getByRole('heading', { name: 'Ya conociste a todos por aquí' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Por ahora no hay nuevas mascotas' })).toBeVisible();
     assert.equal(await db.swipe.count({ where: { fromPetId: mine.id, toPetId: friend.id, undoneAt: null } }), 1);
     assert.deepEqual(errors, [], variant.name + ': browser runtime errors');
     results.push({ viewport: variant.viewport, timezone: variant.zone, passed: true, checks: ['pet dialog keyboard, dirty guard, failed and successful save, focus return', 'owner dialog regression', 'accessible names', 'volunteer full dates', 'button contrast states', 'past attendance preserved and future attendance toggles', 'eligible recommendations, swipe, empty state and history', 'responsive overflow and runtime errors'] });

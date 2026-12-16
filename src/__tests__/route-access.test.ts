@@ -11,6 +11,12 @@ describe('route access helpers', () => {
     expect(isPublicPath('/')).toBe(true);
   });
 
+  it('allows verification links even after signing in', () => {
+    expect(isPublicPath('/verify-email')).toBe(true);
+    expect(isAuthPage('/verify-email')).toBe(false);
+    expect(isPublicPath('/verify-email/other')).toBe(false);
+  });
+
   it('keeps the store directory public', () => {
     expect(isPublicPath('/shop')).toBe(true);
     expect(isPublicPath('/shop/veterinaria-central')).toBe(true);
